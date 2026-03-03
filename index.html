@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Akriba Ahmed — ENT Specialist, Allergy & Vertigo Expert | Guwahati, Assam</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+        :root {
+            /* Light Theme Tokens */
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F8FAFB;
+            --bg-accent: #EBF2FA;
+            --text-primary: #1A2B3C;
+            --text-secondary: #6B7B8D;
+            --accent-blue: #2B6CB0;
+            --accent-blue-hover: #1E5A9E;
+            --accent-teal: #2C8C99;
+            --accent-green: #38A169;
+            --border-color: #EEF2F5;
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.10);
+            --star-gold: #E8A838;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --toggle-bg: #2B6CB0;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Tokens */
+            --bg-primary: #0F172A;
+            --bg-secondary: #1E293B;
+            --bg-accent: #334155;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --accent-blue: #3B82F6;
+            --accent-blue-hover: #60A5FA;
+            --accent-teal: #2DD4BF;
+            --accent-green: #4ADE80;
+            --border-color: #334155;
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --toggle-bg: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            line-height: 1.6;
+            transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-x: hidden;
+        }
+
+        /* ========== THEME TOGGLE ========== */
+        .theme-toggle-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1001;
+        }
+
+        .theme-toggle {
+            background: var(--toggle-bg);
+            color: white;
+            border: none;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        .theme-toggle svg {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.5s ease;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.4s, border-color 0.4s;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .nav-brand-logo {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .emblem-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 16px;
+        }
+
+        .nav-brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .nav-brand-title {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-blue-hover);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            padding: 160px 0 100px;
+            position: relative;
+            background: radial-gradient(circle at top right, var(--bg-accent), transparent 400px), var(--bg-primary);
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .hospital-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-primary);
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            margin-top: 40px;
+            border: 1px solid var(--border-color);
+        }
+
+        .hero-img-container {
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            border: 6px solid var(--bg-primary);
+            transform: rotateY(-5deg);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-img:hover {
+            transform: rotateY(0deg);
+        }
+
+        .floating-details {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            background: var(--bg-primary);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            z-index: 2;
+        }
+
+        .floor-indicator {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* ========== SERVICES ========== */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-alt {
+            background: var(--bg-secondary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .service-card {
+            background: var(--bg-primary);
+            padding: 48px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at top right, var(--bg-accent), transparent);
+            opacity: 0.5;
+        }
+
+        /* ========== MEDICAL SYMBOLS ========== */
+        .bg-icon-caduceus {
+            position: absolute;
+            top: 20%;
+            left: 5%;
+            width: 200px;
+            height: 200px;
+            color: var(--accent-blue);
+            opacity: 0.03;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn-call {
+            background: var(--bg-accent);
+            color: var(--accent-blue);
+            padding: 16px 32px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-call:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--bg-secondary);
+            padding: 80px 0 40px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        @media (max-width: 968px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 60px;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .floating-details {
+                position: relative;
+                bottom: 0;
+                right: 0;
+                margin-top: 40px;
+            }
+
+            .nav-inner {
+                justify-content: center;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+
+    <!-- MEDICAL BACKGROUND ASSETS -->
+    <svg class="bg-icon-caduceus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <circle cx="12" cy="11" r="3" />
+        <path d="M7 11c0-2 2-4 5-4s5 2 5 4-2 4-5 4-5-2-5-4z" />
+        <path d="M12 14v4" />
+        <path d="M8 18h8" />
+    </svg>
+
+    <!-- THEME TOGGLE -->
+    <div class="theme-toggle-container">
+        <button class="theme-toggle" id="themeToggle" title="Switch Theme">
+            <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                style="display:none;">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-brand">
+                <div class="nav-brand-logo">
+                    <!-- DOCTORS SPECIALIST EMBLEM -->
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+                        <path d="M12 2L12 22M2 12L22 12M5 19L19 5M5 5L19 19" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </div>
+                <div class="nav-brand-text">
+                    <span class="nav-brand-name">Dr. Akriba Ahmed</span>
+                    <span class="nav-brand-title">ENT Specialist • Allergy • Vertigo</span>
+                </div>
+            </a>
+            <div class="nav-cta">
+                <a href="https://www.apollohospitals.com/doctors/ent-specialist/guwahati/dr-akriba-ahmed"
+                    class="btn-primary">Book Appointment</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="emblem-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
+                    </svg>
+                    Apollo Excelcare Senior Consultant
+                </div>
+                <h1 class="hero-title">Trusted Expertise for Ear, Nose, and Throat Care.</h1>
+                <p style="font-size: 20px; color: var(--text-secondary); margin-bottom: 40px; max-width: 600px;">
+                    Over 20 years of clinical excellence in Guwahati. Specialized diagnosis and treatment for Vertigo,
+                    Allergies, and Advanced ENT conditions.
+                </p>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <a href="https://www.apollohospitals.com/doctors/ent-specialist/guwahati/dr-akriba-ahmed"
+                        class="btn-primary" style="padding: 18px 40px; font-size: 18px;">Book a Visit</a>
+                    <a href="tel:+919101716241" class="btn-call">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                        Emergency Call
+                    </a>
+                    <a href="https://wa.me/919101716241" class="btn-call"
+                        style="background: #E7F6ED; color: #25D366; border-color: #25D366;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                        </svg>
+                        WhatsApp
+                    </a>
+                </div>
+
+                <div class="hospital-badge">
+                    <div
+                        style="width: 40px; height: 40px; background: #2B6CB0; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800;">
+                        Apollo</div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 14px; color: var(--text-primary);">Apollo Excelcare
+                            Hospital</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">Guwahati, Assam • 24/7 Facility
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-img-container">
+                <!-- MAIN DOCTOR PHOTO -->
+                <img src="doctor_photo.png" alt="Dr. Akriba Ahmed" class="hero-img">
+
+                <div class="floating-details">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div
+                            style="width: 50px; height: 50px; background: var(--accent-green); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div style="font-weight: 800; font-size: 20px;">ENT WING</div>
+                            <div class="floor-indicator">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg>
+                                1st Floor, Apollo Excelcare
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLINICAL PROCEDURES SECTION -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="emblem-pill" style="margin-bottom: 24px;">Clinical Reference</span>
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 40px;">Expert Diagnosis & Care</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+                <div>
+                    <img src="consultation_photo.png" alt="Dr. Ahmed performing allergy test"
+                        style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 2px solid var(--border-color);">
+                </div>
+                <div>
+                    <h3 style="font-size: 28px; margin-bottom: 24px;">Specialized Allergy & Vertigo Management</h3>
+                    <p style="font-size: 17px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.8;">
+                        Dr. Ahmed provides specialized care through advanced diagnostic procedures. The authentic
+                        clinical imagery shows her conducting a <strong>Skin Prick Test</strong>, the gold standard for
+                        allergy diagnosis.
+                    </p>
+                    <ul style="list-style: none;">
+                        <li style="display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start;">
+                            <div style="color: var(--accent-blue); font-weight: 700;">•</div>
+                            <span>Comprehensive allergy screening and immunotherapy planning.</span>
+                        </li>
+                        <li style="display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start;">
+                            <div style="color: var(--accent-blue); font-weight: 700;">•</div>
+                            <span>Hospital-grade infrastructure for precise vertigo assessment.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE SERVICES -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-card">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)"
+                        stroke-width="2" style="margin-bottom: 24px;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                    <h3 style="font-size: 24px; margin-bottom: 16px;">Advanced Vertigo Therapy</h3>
+                    <p style="color: var(--text-secondary);">Specialized vestibular rehabilitation and inner ear
+                        diagnosis for chronic dizziness and balance disorders.</p>
+                </div>
+                <div class="service-card">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-teal)"
+                        stroke-width="2" style="margin-bottom: 24px;">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    <h3 style="font-size: 24px; margin-bottom: 16px;">Allergy desensitization</h3>
+                    <p style="color: var(--text-secondary);">Long-term immunotherapy solutions for persistent allergic
+                        rhinitis and sinus conditions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div
+                style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 40px;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+                        <div
+                            style="width: 40px; height: 40px; background: var(--accent-blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                            A</div>
+                        <h4 style="font-family: 'Playfair Display', serif; font-size: 24px;">Dr. Akriba Ahmed</h4>
+                    </div>
+                    <p style="color: var(--text-secondary); max-width: 300px;">Providing specialized ENT, Allergy, and
+                        Vertigo care in Guwahati for over two decades.</p>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-weight: 700; margin-bottom: 15px;">Connect With Us</div>
+                    <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-end;">
+                        <p style="color: var(--text-secondary);">Apollo Excelcare Hospital<br>Paschim Boragaon,
+                            Guwahati<br>Assam 781033</p>
+                        <a href="https://wa.me/919101716241"
+                            style="color: #25D366; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                            </svg>
+                            WhatsApp Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div
+                style="margin-top: 60px; padding-top: 30px; border-top: 1px solid var(--border-color); text-align: center; font-size: 14px; color: var(--text-secondary);">
+                &copy; 2024 Dr. Akriba Ahmed • Specialist Medical Presence
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const moonIcon = document.getElementById('moonIcon');
+        const sunIcon = document.getElementById('sunIcon');
+        const html = document.documentElement;
+        const body = document.body;
+
+        // Check local storage for theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        setTheme(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            setTheme(newTheme);
+        });
+
+        function setTheme(theme) {
+            body.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+
+            if (theme === 'dark') {
+                moonIcon.style.display = 'none';
+                sunIcon.style.display = 'block';
+            } else {
+                moonIcon.style.display = 'block';
+                sunIcon.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>
